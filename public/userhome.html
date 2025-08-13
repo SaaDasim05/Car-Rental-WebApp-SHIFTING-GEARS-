@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shifting Gears - Car Rental</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+        :root {
+            --primary-dark: #106EBE;
+            --primary-light: #0FFCBE;
+            --light-bg: #d6d6f5;
+        }
+        * {
+            margin: 0; padding: 0;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            background: #fff;
+        }
+
+        .navbar {
+  background: var(--primary-dark);
+  height: 60px;
+  width: 90vw;
+  margin: 0;
+  top: 30px;
+  left: 5vw;
+  box-sizing: border-box;
+  box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.4),
+              0px 10px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 36px;
+  position: fixed; /* <-- makes it stay on scroll */
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  z-index: 1000; /* higher z-index to stay above other elements */
+}
+
+        .navbar-brand {
+            color: var(--primary-light)!important;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: var(--primary-light) !important;
+            font-size: 1rem;
+            padding: 0.5rem 1rem !important;
+            transition: color 1.7s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: var(--light-bg) !important;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 26px;
+            transition: color 1.7s ease-in-out;
+        }
+
+        .navbar-toggler {
+            border-color: var(--light-bg);
+        }
+
+        .banner {
+            background: url('img/R.jpg') no-repeat center/cover;
+            height: 100vh;
+            display:grid;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.4);
+            background-blend-mode: darken;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            
+        }
+
+        .banner h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+
+        .banner p {
+            font-size: 1.5rem;
+        }
+        .banner-btn{
+            border-radius: 25px;
+            color: var(--primary-dark);
+            margin-top: 3rem;
+            width: 15rem;
+        }
+        .feature-box, .car-card, .info-box {
+            background: var(--light-bg);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 1s linear;
+        }
+        .feature-box:hover{
+            background: var(--primary-dark);
+            color: var(--primary-light);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .feature-box img:hover{
+            transition: all 0.5s;
+            background-color: var(--primary-light);
+        }
+
+        /* car rent sec */
+h2 {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .car-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-carousel {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .car-carousel img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-details h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .car-details p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .car-card .btn {
+            margin-top: 10px;
+            border-radius: 25px;
+            padding: 8px 20px;
+        }
+
+        
+        .procedure{
+                background: #b3feea;
+                width: 100%;
+                
+        }
+        .pro-box{
+            padding: 40px;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background: var(--primary-light);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        #about{
+            display: inline;
+            position: relative;
+        }
+        .facts-section {
+            color: var(--primary-dark);
+            padding: 50px 0;
+            text-align: center;
+            background: url('img/fact.jpg') scroll center/cover;
+            height: 50vh;
+            display: flex;
+            font-weight: bolder;
+
+        }
+        .fact-box {
+            
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            margin: 20px;
+        }
+
+        .review-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 30px 30px 0px 0px ;
+            box-shadow: 0 10px 48px rgba(0, 0, 0, 0.7);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 5px rgba(71, 71, 209, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .navbar-nav {
+                text-align: center;
+                padding: 10px 0;
+            }
+            .nav-link {
+                padding: 0.5rem 0 !important;
+            }
+        }
+
+   
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">SHIFTING GEARS</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="orders.html">Orders</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html" onclick="localStorage.clear()">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Banner -->
+<section class="banner">
+  <div class="container">
+    <h1>Find Your Dream Ride</h1>
+    <p>Book instantly. Premium cars at your fingertips.</p>
+    <a href="#cars" class="btn btn-primary btn-lg mt-4">Book Now</a>
+  </div>
+</section>
+
+<!-- Introduction -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Welcome to Shifting Gears</h2>
+        <p class="text-center lead">
+            Founded in 2015, Shifting Gears is a leading car rental service in Pakistan, dedicated to providing seamless and affordable travel solutions. With a passion for customer satisfaction, we offer a diverse fleet of premium vehicles, ensuring every journey is comfortable and memorable. Our commitment to innovation and quality has made us a trusted name in the industry.
+        </p>
+    </section>
+    <!-- Feature Boxes -->
+    <section class="container my-5">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <img class="m-3" width="60" height="60" src="img/icons8-biometric-60.png" alt="biometric"/>
+                    <h3>Easy & Fast Booking</h3>
+                    <p>Experience lightning-fast bookings with our streamlined process. Simply select your location, dates, and vehicle preference, and you're ready to roll.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <img class="m-3" width="60" height="60" src="img/icons8-low-price-100.png" alt="low-price"/>
+                    <h3>Best Rental Prices</h3>
+                    <p>Our transparent pricing ensures you get the best value for your money, every time. Enjoy budget-friendly prices without compromising on quality or service.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <img class="m-3" width="60" height="60" src="img/icons8-satisfaction-80.png" alt="satisfaction"/>
+                    <h3>Customer Satisfaction</h3>
+                    <p>Hundreds of satisfied customers with a diverse fleet, seamless booking, and attentive support, we're dedicated to making your journey exceptional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Car Listings -->
+<section class="container my-5" id="cars">
+  <h2 class="text-center mb-4">Available Cars</h2>
+  <div class="row" id="carList"></div>
+</section>
+
+<!-- Imported Cars Section -->
+<section class="container my-5" id="imported-cars">
+  <h2 class="text-center mb-4">Imported Cars</h2>
+  <div class="row" id="importedCarList"></div>
+</section>
+
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" id="bookingForm">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bookingModalLabel">Book Car</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="carNameText" class="fw-bold mb-3"></p>
+        <input type="hidden" id="carId">
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-control" id="bookingDate" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">From</label>
+          <input type="time" class="form-control" id="fromTime" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">To</label>
+          <input type="time" class="form-control" id="toTime" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Confirm</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    <!-------------------------------------------how to rent--------------------------------------------->
+<section class="container-fluid procedure">
+    <div class="container p-3 ">
+        <h2 class="text-center mb-4 mt-4">How to rent a car</h2>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="pro-box">
+                        <img class="m-3" width="60" height="60" src="img/icons8-car-96.png" alt="one">
+                        <h4>1. Choose Desired Car</h4>
+                        <p>Choose the desired car, that you want to hire for rent, depending on your needs, We have alot of car options available to choose from</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pro-box">
+                        <img class="m-3" width="60" height="60" src="img/icons8-pencil-80.png" alt="two">
+                        <h4>2. Fillup Required Details</h4>
+                        <p>Fillup required details about you i.e. name, address, driving license, booking duration, pickup/dropoff destinations etc.. & choose payment options. We will call you to confirm your booking.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pro-box">
+                        <img class="m-3" width="60" height="60" src="img/icons8-key-96.png" alt="three">
+                        <h4>3. Book Your Car</h4>
+                        <p>Deposit total bill in our mentioned payment account, and get your car on rent as soon as all procedure completes on your mentioned/scheduled dates at your mentioned locations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+<!-- About Us Section -->
+    <section class="container my-5" id="about">
+        <h2 class="text-center mb-4">About Us</h2>
+        <div class="row text-center">
+        <div class="col-md-6 "><img src="img/corporate-meeting-employees-cartoon-characters-discussing-business-strategy-planning-further-actions-brainstorming-formal-communication-seminar-concept-illustration.png" alt="" width="320" height="320"></div>
+        <div class="col-md-6 my-5"><p class="lead mx-5">
+            At Shifting Gears, we believe in making travel accessible and enjoyable for everyone. Our mission is to provide top-notch car rental services with a focus on reliability, affordability, and customer care. With a growing fleet and a team of dedicated professionals, we are here to make your journey unforgettable.
+        </p></div>
+        </div>
+    </section>
+<!-- Facts Section -->
+    <section class="facts-section">
+        <div class="container">
+            <h2 class="text-center mb-4 mt-4">Facts by the numbers</h2>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="fact-box">
+                        <h3>1,500</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="fact-box">
+                        <h3>350</h3>
+                        <p>Total Rental Cars</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="fact-box">
+                        <h3>1,050</h3>
+                        <p>Followers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Review Section -->
+<section class="container my-5">
+  <h2 class="text-center mb-4">Leave a Review</h2>
+  <form class="col-md-6 mx-auto" id="reviewForm">
+    <div class="mb-3">
+      <input type="text" class="form-control" id="reviewUser" placeholder="Your Name" required>
+    </div>
+    <div class="mb-3">
+      <textarea class="form-control" id="reviewText" placeholder="Your Review" rows="3" required></textarea>
+    </div>
+    <div class="mb-3">
+      <input type="number" class="form-control" id="reviewRating" placeholder="Rating (1-5)" min="1" max="5" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Review</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+  <div class="container">
+    <p>© 2025 Shifting Gears. All rights reserved.</p>
+    <p>Contact: info@shiftinggears.pk | +92 123 456 7890</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Load regular cars
+  async function loadCars() {
+    try {
+      const res = await fetch('/api/cars');
+      if (!res.ok) throw new Error('Failed to fetch cars');
+      const cars = await res.json();
+      const carList = document.getElementById('carList');
+      carList.innerHTML = '';
+
+      cars.forEach(car => {
+        const col = document.createElement('div');
+        col.className = 'col-md-4';
+        col.innerHTML = `
+          <div class="car-card">
+            <img src="/uploads/${car.image}" alt="${car.name}" class="img-fluid mb-2" style="height:200px; object-fit:cover;">
+            <h4>${car.name}</h4>
+            <p><strong>Model Year:</strong> ${car.modelYear}</p>
+            <p><strong>Reg No:</strong> ${car.regNo}</p>
+            <p><strong>Location:</strong> ${car.location}</p>
+            <p><strong>Price:</strong> Rs. ${car.pricePerHour}/hr</p>
+            <button class="btn btn-primary book-btn" data-id="${car._id}" data-name="${car.name}">Book Now</button>
+          </div>
+        `;
+        carList.appendChild(col);
+      });
+
+      attachBookEvents();
+    } catch (error) {
+      console.error('Error loading cars:', error);
+      alert('Failed to load cars. Please try again later.');
+    }
+  }
+
+  // Load imported cars
+  async function loadImportedCars() {
+    try {
+      const res = await fetch('/api/importedcars');
+      if (!res.ok) throw new Error('Failed to fetch imported cars');
+      const cars = await res.json();
+      const importedCarList = document.getElementById('importedCarList');
+      importedCarList.innerHTML = '';
+
+      cars.forEach(car => {
+        const col = document.createElement('div');
+        col.className = 'col-md-4';
+        col.innerHTML = `
+          <div class="car-card">
+            <img src="/uploads/${car.image}" alt="${car.name}" class="img-fluid mb-2" style="height:200px; object-fit:cover;">
+            <h4>${car.name}</h4>
+            <p><strong>Origin:</strong> ${car.originCountry || car.origin || 'N/A'}</p>
+            <p><strong>Model:</strong> ${car.modelYear}</p>
+            <p><strong>Price:</strong> Rs. ${car.pricePerHour}/hr</p>
+            <p><strong>Features:</strong> ${car.features || 'N/A'}</p>
+            <button class="btn btn-primary book-btn" data-id="${car._id}" data-name="${car.name}">Book Now</button>
+          </div>
+        `;
+        importedCarList.appendChild(col);
+      });
+
+      attachBookEvents();
+    } catch (error) {
+      console.error('Error loading imported cars:', error);
+      alert('Failed to load imported cars. Please try again later.');
+    }
+  }
+
+  // Attach event listeners to book buttons
+  function attachBookEvents() {
+    document.querySelectorAll('.book-btn').forEach(btn => {
+      // Remove any existing event listeners to prevent duplicates
+      btn.removeEventListener('click', handleBookClick);
+      // Add new event listener
+      btn.addEventListener('click', handleBookClick);
+    });
+  }
+
+  // Handle book button click
+  function handleBookClick() {
+    const carId = this.getAttribute('data-id');
+    const carName = this.getAttribute('data-name');
+    
+    document.getElementById('carId').value = carId;
+    document.getElementById('carNameText').textContent = carName;
+    
+    // Reset form fields
+    document.getElementById('bookingDate').value = '';
+    document.getElementById('fromTime').value = '';
+    document.getElementById('toTime').value = '';
+    
+    // Show modal
+    const bookingModal = new bootstrap.Modal(document.getElementById('bookingModal'));
+    bookingModal.show();
+  }
+
+  // Handle booking form submission
+  async function handleBookingSubmit(e) {
+    e.preventDefault();
+    
+    const carId = document.getElementById('carId').value;
+    const bookingDate = document.getElementById('bookingDate').value;
+    const fromTime = document.getElementById('fromTime').value;
+    const toTime = document.getElementById('toTime').value;
+    
+    if (!carId || !bookingDate || !fromTime || !toTime) {
+      alert('Please fill in all fields');
+      return;
+    }
+    
+    try {
+      const response = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          carId,
+          user: localStorage.getItem('username') || 'Guest',
+          date: bookingDate,
+          from: fromTime,
+          to: toTime
+        })
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Booking failed');
+      }
+      
+      const result = await response.json();
+      alert(result.message || 'Booking successful!');
+      
+      // Close modal
+      const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+      modal.hide();
+      
+      // Reset form
+      document.getElementById('bookingForm').reset();
+      
+    } catch (error) {
+      console.error('Booking error:', error);
+      alert(error.message || 'Failed to book car. Please try again.');
+    }
+  }
+
+  // Handle review form submission
+  async function handleReviewSubmit(e) {
+    e.preventDefault();
+    
+    const user = document.getElementById('reviewUser').value;
+    const comment = document.getElementById('reviewText').value;
+    const rating = document.getElementById('reviewRating').value;
+    
+    if (!user || !comment || !rating) {
+      alert('Please fill in all fields');
+      return;
+    }
+    
+    try {
+      const response = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          user,
+          comment,
+          rating
+        })
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Review submission failed');
+      }
+      
+      const result = await response.json();
+      alert(result.message || 'Review submitted successfully!');
+      
+      // Reset form
+      document.getElementById('reviewForm').reset();
+      
+    } catch (error) {
+      console.error('Review submission error:', error);
+      alert(error.message || 'Failed to submit review. Please try again.');
+    }
+  }
+
+  // Initialize the application
+  document.addEventListener('DOMContentLoaded', () => {
+    // Load cars
+    loadCars();
+    loadImportedCars();
+    
+    // Set up form submissions
+    document.getElementById('bookingForm').addEventListener('submit', handleBookingSubmit);
+    document.getElementById('reviewForm').addEventListener('submit', handleReviewSubmit);
+    
+    // Add any other initialization code here
+  });
+</script>
+
+
+</body>
+</html>

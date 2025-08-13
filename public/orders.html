@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #106EBE;
+      --primary-light: #0FFCBE;
+      --light-bg: #d6d6f5;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to bottom, #0ffcbe 0%, #d6d6f5 40%) fixed;
+      color: #333;
+    }
+    .navbar {
+      background: var(--primary-dark);
+      height: 60px;
+      width: 90vw;
+      margin: 0 auto;
+      top: 30px;
+      left: 0;
+      right: 0;
+      box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.3), 0px 10px 10px rgba(0, 0, 0, 0.25);
+      border-radius: 36px;
+      position: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      padding: 0 2rem;
+    }
+    .navbar-brand {
+      color: var(--primary-light) !important;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .nav-link {
+      color: var(--primary-light) !important;
+      padding: 0.5rem 1rem;
+      transition: 0.3s;
+    }
+    .nav-link:hover {
+      color: var(--light-bg) !important;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 26px;
+    }
+    .order-container {
+      max-width: 95%;
+      margin: 130px auto 60px;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    h1 {
+      text-align: center;
+      color: var(--primary-dark);
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead {
+      background-color: var(--primary-dark);
+      color: white;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+      color: var(--primary-dark);
+      transition: all 0.5s ease-out;
+    }
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 10px 48px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <a class="navbar-brand" href="userhome.html">SHIFTING GEARS</a>
+  <ul class="navbar-nav ms-auto d-flex flex-row gap-3">
+    <li class="nav-item"><a class="nav-link" href="orders.html">Orders</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+    <li class="nav-item"><a class="nav-link" href="login.html" onclick="localStorage.clear()">Log Out</a></li>
+  </ul>
+</nav>
+
+<!-- Booking Table -->
+<div class="order-container">
+  <h1>Previous Orders</h1>
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle text-center">
+      <thead class="table-info">
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Car Reg-No</th>
+          <th>Time From</th>
+          <th>Time To</th>
+          <th>Order Date</th>
+        </tr>
+      </thead>
+      <tbody id="bookingTable">
+        <!-- Booking rows will be injected here by JS -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer id="contact">
+  <div class="container">
+    <p>© 2025 Shifting Gears. All rights reserved.</p>
+    <p>Contact: info@shiftinggears.pk | +92 123 456 7890</p>
+  </div>
+</footer>
+
+<!-- Script to Load Bookings -->
+<script>
+  async function loadBookings() {
+    try {
+      const res = await fetch('/api/bookings');
+      const bookings = await res.json();
+
+      const tableBody = document.getElementById('bookingTable');
+      tableBody.innerHTML = '';
+
+      bookings.forEach((booking, index) => {
+        const fromDate = new Date(booking.date);
+        const toDate = new Date(fromDate.getTime() + booking.durationHours * 60 * 60 * 1000);
+
+        const row = `
+          <tr>
+            <td>#ORD${1000 + index}</td>
+            <td>${booking.username}</td>
+            <td>${booking.carRegNo}</td>
+            <td>${fromDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
+            <td>${toDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
+            <td>${fromDate.toISOString().split('T')[0]}</td>
+          </tr>
+        `;
+        tableBody.innerHTML += row;
+      });
+    } catch (err) {
+      console.error('Failed to fetch bookings:', err);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', loadBookings);
+</script>
+
+</body>
+</html>

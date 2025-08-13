@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    if (localStorage.getItem('role') !== 'admin') {
+      window.location.href = 'login.html';
+    }
+  </script>
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-dark: #106EBE;
+      --primary-light: #0FFCBE;
+      --light-bg: #d6d6f5;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to bottom, #0ffcbe 0%, #d6d6f5 40%) fixed;
+      color: #333;
+    }
+    .navbar {
+      background: var(--primary-dark);
+      height: 60px;
+      width: 90vw;
+      top: 30px;
+      left: 5vw;
+      box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.3), 0px 10px 10px rgba(0, 0, 0, 0.25);
+      border-radius: 36px;
+      position: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: left;
+      z-index: 1000;
+    }
+    .navbar-brand {
+      color: var(--primary-light) !important;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .nav-link {
+      color: var(--primary-light) !important;
+      font-size: 1rem;
+      padding: 0.5rem 1rem !important;
+      transition: color 1.7s ease-in-out;
+    }
+    .nav-link:hover {
+      color: var(--light-bg) !important;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 26px;
+    }
+    h1 {
+      text-align: center;
+      margin: 150px 0 30px;
+      color: #106EBE;
+      font-weight: 600;
+    }
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48%, 1fr));
+      gap: 20px;
+      max-width: 95%;
+      margin: auto;
+      padding: 3rem;
+    }
+    .card {
+      background-color: #f2f2f2;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.7s ease-in-out;
+    }
+    .card:hover {
+      transform: scale(1.025);
+      background-color: #ffffff;
+    }
+    .card-content {
+      display: none;
+      text-align: left;
+      margin-top: 20px;
+    }
+    .card.open .card-content {
+      display: block;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    form button {
+      background: #106EBE;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 10px 48px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="adminHome.html">SHIFTING GEARS</a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="allorders.html">All Orders</a></li>
+          <li class="nav-item"><a class="nav-link" href="newAdmin.html">Add Admin</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html" onclick="localStorage.clear()">Log Out</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <h1>Admin Dashboard</h1>
+
+  <div class="dashboard-container">
+    <!-- Add Car -->
+    <div class="card">
+      
+      <h2 onclick="toggleCard(this)">Add a Car</h2>
+      <div class="card-content">
+        <form enctype="multipart/form-data" id="addCarForm">
+          <input type="file" name="image" accept="image/*" required />
+          <input type="text" name="name" placeholder="Car Name" required />
+          <input type="text" name="modelYear" placeholder="Model Year" required />
+          <input type="text" name="regNo" placeholder="Car Reg No." required />
+          <input type="text" name="seats" placeholder="Seating Capacity" required />
+          <input type="text" name="location" placeholder="Location" required />
+          <input type="number" name="pricePerHour" placeholder="Price per Hour" required />
+          <select name="gearShift" required>
+            <option value="">Gear Shift</option>
+            <option value="Automatic">Automatic</option>
+            <option value="Manual">Manual</option>
+          </select>
+          <select name="fuelType" required>
+            <option value="">Fuel Type</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+          </select>
+          <button type="submit">Add Car</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Imported Car -->
+    <div class="card">
+      <h2 onclick="toggleCard(this)">Add Imported Car</h2>
+      <div class="card-content">
+        <form enctype="multipart/form-data" id="addImportedCarForm">
+          <input type="file" name="image" accept="image/*" required />
+          <input type="text" name="name" placeholder="Imported Car Name" required />
+          <input type="text" name="originCountry" placeholder="Country of Origin" required />
+          <input type="text" name="modelYear" placeholder="Model Year" required />
+          <input type="number" name="pricePerHour" placeholder="Price per Hour" required />
+          <input type="text" name="features" placeholder="Special Features" />
+          <button type="submit">Add Imported Car</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Car -->
+    <div class="card">
+      <h2 onclick="toggleCard(this)">Edit a Car</h2>
+      <div class="card-content">
+        <form id="editCarForm">
+          <input type="text" placeholder="Car Reg No." required />
+          <input type="text" placeholder="Updated Car Name" />
+          <input type="text" placeholder="Updated Model Year" />
+          <input type="text" placeholder="Updated Seating Capacity" />
+          <input type="text" placeholder="Updated Location" />
+          <input type="number" placeholder="Updated Price/Hour" />
+          <select>
+            <option value="">Updated Gear Shift</option>
+            <option value="Automatic">Automatic</option>
+            <option value="Manual">Manual</option>
+          </select>
+          <select>
+            <option value="">Updated Fuel Type</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+          </select>
+          <button type="submit">Edit Car</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Car -->
+    <div class="card">
+      <h2 onclick="toggleCard(this)">Delete a Car</h2>
+      <div class="card-content">
+        <form id="deleteCarForm">
+          <input type="text" placeholder="Enter Car Reg No. to Delete" required />
+          <button type="submit">Delete Car</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Shifting Gears. All rights reserved.</p>
+      <p>Contact: info@shiftinggears.pk | +92 123 456 7890</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleCard(cardTitle) {
+      const card = cardTitle.closest('.card');
+      const isOpen = card.classList.contains('open');
+      document.querySelectorAll('.card').forEach((c) => c.classList.remove('open'));
+      if (!isOpen) card.classList.add('open');
+    }
+
+    // Add Car
+    document.getElementById('addCarForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const res = await fetch('/api/cars', { method: 'POST', body: formData });
+      const result = await res.json();
+      alert(result.message || 'Car added');
+      if (res.status === 201) window.location.reload();
+    });
+
+    // Add Imported Car
+    document.getElementById('addImportedCarForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const res = await fetch('/api/importedcars', { method: 'POST', body: formData });
+      const result = await res.json();
+      alert(result.message || 'Imported car added');
+      if (res.status === 201) window.location.reload();
+    });
+
+    // Edit Car
+    document.getElementById('editCarForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const inputs = this.elements;
+      const regNo = inputs[0].value.trim();
+      const data = {
+        name: inputs[1].value,
+        modelYear: inputs[2].value,
+        seats: Number(inputs[3].value),
+        location: inputs[4].value,
+        pricePerHour: Number(inputs[5].value),
+        gearShift: inputs[6].value,
+        fuelType: inputs[7].value
+      };
+      const res = await fetch(`/api/cars/${regNo}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      alert(result.message || 'Car updated');
+      if (res.status === 200) window.location.reload();
+    });
+
+    // Delete Car
+    document.getElementById('deleteCarForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const regNo = this.elements[0].value.trim();
+      const res = await fetch(`/api/cars/${regNo}`, { method: 'DELETE' });
+      const result = await res.json();
+      alert(result.message || 'Car deleted');
+      if (res.status === 200) window.location.reload();
+    });
+  </script>
+</body>
+</html>
+
+
+
